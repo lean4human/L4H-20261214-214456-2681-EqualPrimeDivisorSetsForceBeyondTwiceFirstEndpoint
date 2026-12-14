@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "偏移一处在定义域内。辅助乘积可在零偏移处定义，冻结猜想排除该输入。",
+      "clause": "positive-offsets",
+      "conclusion": "严格下界只对满足正偏移和其他假设的有序块对作全称断言。",
+      "definitions": "nᵢ 是第 i 段首项减一的偏移量，Lean 的自然数类型还由 0<nᵢ 加以限制。",
+      "dependencies": "印刷第 28 页式（9）后及第 29 页式（10）。封存稿第 21、51 行与 Target.lean 第 6 至 7 行。",
+      "hypotheses": "第 28 页式（9）附近的正整数语境沿用到式（10），封存稿两语均明确写出两个偏移为正。",
+      "nonvacuity": "Adenwalla 首项四和十四给出偏移三和十三，二者均满足正性并组成有效反例。",
+      "quantifiers": "外层 ∀ 绑定两个偏移和两个段长，两个偏移的正性均通过蕴含前提落实。",
+      "scope_and_credit": "式（10）没有另写正性，按紧邻的正整数语境解读。AlphaProof 的零偏移实例留作背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 k=3 时指标正好为一至三。第二段首项始终在偏移后一位。",
+      "clause": "consecutive-product",
+      "conclusion": "素因子比较作用于从 n+1 到 n+k 的整个乘积，第一段末项就是 n₁+k₁。",
+      "definitions": "Finset.Icc 1 k 枚举含两端的整数指标，prod 将每一项 n+i 乘入。",
+      "dependencies": "印刷第 29 页式（10）两个积。封存稿第 7、41 行与 Target.lean 第 4 至 5 行。",
+      "hypotheses": "两个段长至少为三，偏移为正，所以每个乘积具有恰好 k 个正整数因子。",
+      "nonvacuity": "见证的两段乘积为 4·5·6·7=840 与 14·15·16=3360，可直接核对索引。",
+      "quantifiers": "每个任意选定的自然数偏移和合格段长都经同一局部函数构造乘积。",
+      "scope_and_credit": "同一乘积约定来自 Erdős 原刊。演算使用 Adenwalla 所给首项与讨论中的四、三段长。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "重复幂次不改变集合。等式两边的 2 指数分别为三与五，仍各只出现一次。",
+      "clause": "prime-divisor-set",
+      "conclusion": "比较的对象是乘积的全部素因子集合，允许同一素因子在两积中的指数不同。",
+      "definitions": "Nat.primeFactors 给出自然数乘积的素因子 Finset，各素数只出现一次。",
+      "dependencies": "第 29 页 ‘same prime factors’。封存稿第 7、21、41、51 行与 Target.lean 第 4 至 5 行。",
+      "hypotheses": "正偏移和长度条件保证乘积为正，使 Lean 的素因子集合对应正文的集合定义。",
+      "nonvacuity": "840=2³·3·5·7，3360=2⁵·3·5·7，所以两积的完整素因子集均为 {2,3,5,7}。",
+      "quantifiers": "对每个 n,k 定义 S(n,k)，集合成员逐一由素数性和整除关系确定。",
+      "scope_and_credit": "素因子集的定义落实原刊措辞。Adenwalla 例子的完整分解在本次审查中复算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度正好三允许，长度二被排除。两段长度可相同，也可任一段较长。",
+      "clause": "minimum-lengths",
+      "conclusion": "下界断言覆盖两个合格长度的任意相对大小，与原刊该句的长度范围相符。",
+      "definitions": "每个 kᵢ 是从指标一开始连续纳入乘积的项数，也是该闭区间的项数。",
+      "dependencies": "第 29 页式（10）前一行。封存稿第 21、51 行和 Target.lean 第 7 行。",
+      "hypotheses": "3≤k₁ 与 3≤k₂ 的合取等价于式（10）前的 min(k₁,k₂)≥3。",
+      "nonvacuity": "Adenwalla 讨论的段长四和三都合格，后段长度三直接检验允许的边界。",
+      "quantifiers": "在所有 k₁,k₂∈ℕ 中，分别检查两个长度各自至少为三。",
+      "scope_and_credit": "原刊使用最小值条件。E931 索引和固定 Lean 的有限性陈述还使用 k₂≤k₁。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n₂=n₁+k₁ 时，前段末项与后段首项相差一，仍是合格的相邻两段。",
+      "clause": "ordered-disjoint-blocks",
+      "conclusion": "这一前提确保两段按先后排列且没有共同项。倍数使用第一段的实际末项。",
+      "definitions": "第一段末项 n₁+k₁。第二段首项 n₂+1。前者严格小于后者等价于 n₁+k₁≤n₂。",
+      "dependencies": "第 29 页式（10）右侧、封存稿第 21、51 行与 Target.lean 第 7 行。",
+      "hypotheses": "式（10）右方 n₂≥n₁+k₁ 与目标第 7 行的条件只是把两边对换。",
+      "nonvacuity": "Adenwalla 例的第一段末项为七，第二段偏移为十三，首项为十四，满足有序不交。",
+      "quantifiers": "每一个有序块对都需满足这一假设，第一段与第二段的身份决定所用端点。",
+      "scope_and_credit": "原刊用首项减一记偏移。第 6886 楼说明留言本身用的是首项，回算时各减一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "共享部分素因子不足以触发前提。两积可有不同数值和不同素因子指数。",
+      "clause": "equal-prime-divisor-sets",
+      "conclusion": "在素因子集相等且前面各条件满足时，待判定的是后段偏移的严格下界。",
+      "definitions": "support n₁ k₁ 与 support n₂ k₂ 是两个 Finset，等号表达每个素因子在两边同时出现。",
+      "dependencies": "第 29 页式（10）后下界句的条件、封存稿第 10、44 行及 Target.lean 第 8 行。",
+      "hypotheses": "同一原刊条件要求素因子集完全相等，验证时需排除任何一侧另有素因子。",
+      "nonvacuity": "两积的完整分解分别给出 {2,3,5,7}，所有因子都可逐项复算且没有遗漏。",
+      "quantifiers": "全称命题对每对合格块计算两组素数，并以它们相等作为蕴含的前提。",
+      "scope_and_credit": "Erdős 提出这项全称猜想。第 6886 楼例子足以为本子问提供带正偏移的违例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "满足假设且恰等于两倍端点也足以否证。第 6886 楼的正偏移例给出 13<14。",
+      "clause": "strict-pointwise-bound",
+      "conclusion": "原刊的 n₂>2(n₁+k₁) 对应 Lean 的 2*(n₁+k₁)<n₂，违例方向是 n₂≤2(n₁+k₁)。",
+      "definitions": "倍数部分是二乘第一段末项，比较的左边按原刊记号是第二段首项减一。",
+      "dependencies": "第 29 页以 ‘Perhaps if the two integers in’ 起首一句。封存稿第 10 至 13、44 至 47 行与 Target.lean 第 6 至 8 行。",
+      "hypotheses": "正偏移、两个长度至少三、有序不交和素因子集相等需在同一见证上同时成立。",
+      "nonvacuity": "取偏移三、十三和长度四、三。共同素因子集已经完整回算，严格下界要求十四小于十三。",
+      "quantifiers": "原刊 if … then … 适用于每个满足前提的块对。命题否定等价于存在一个合格违例。",
+      "scope_and_credit": "Adenwalla 的例子完整回答逐例问句。有限例外版本容许个别违例，其有限性在固定声明中仍待证明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c6a5e699a1c002eb0fc0073fd3de35ff851ad136d01457892585643c9b95bb48",
+  "repository": "lean4human/L4H-20261214-214456-2681-EqualPrimeDivisorSetsForceBeyondTwiceFirstEndpoint",
+  "reviewer_operation": "site-review-edqWaMUZDR920wLqvl47y_u6BoMofgZc9NbP5mqMAAk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Paul Erdős，1976 年会议论文集，印刷第 29 页（PDF 第 5 页）式（10）后写道 ‘Perhaps if the two integers in (10) have the same prime factors then n₂ > 2(n₁ + k₁).’ 此处为照原页转写的变量与不等号。 第 29 页式（10）明确给出两个乘积、长度至少三及有序不交。偏移为正取第 28 页式（9）后明说的正整数语境，式（10）处沿用变量并未另写 nᵢ>0。 “Perhaps if … then …” 所在句没有例外限定。稿件第 5 至 21 行和第 39 至 51 行与 Target.lean 第 3 至 9 行给出该正偏移读法的同一全称命题。证明目标即可肯定原句，证明 ¬wishpool_target_prop 即可否定原句。取 (n₁,k₁,n₂,k₂)=(3,4,13,3)。前段 4 至 7 的积为 840=2³·3·5·7，后段 14 至 16 的积为 3360=2⁵·3·5·7。两偏移为正，段长均至少为三，且 7≤13≤14=2·7，因此这一个全条件见证就推出冻结命题的否定。 长度七的另一次复算沿用首项但扩展至 10，首段积为 604800=2⁷·3³·5²·7。E931 下方注释提出容许有限例外的另一种解读，固定 931.lean 第 51 至 55 行量化每对 k₁≥k₂≥3 的违例偏移集合是否有限，两个正偏移见证只证明对应集合非空。",
+  "source_digest": "0d35a20e90c80202cbf11291c3a316c8be2765fc908d2dd8779b2ce46c175643",
+  "target_id": "proposition"
+}
