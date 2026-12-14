@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-214456-2681-EqualPrimeDivisorSetsForceBeyondTwiceFirstEndpoint",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "60ecaad100611694fe033ea1b1650ce5495f1f988bfb4584d29c3459ff70d1af",
+      "source": {
+        "revision": "0487bdbcb92815383f58d3825ee8cd032a6c5b15",
+        "path": "README.md",
+        "sha256": "12cb9c827122db25ccc2d388e40aebe347161c44b581959d71d9d2b3ed6862a1",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 29, paragraph following equation (10), sentence beginning “Perhaps if the two integers in”.",
+        "prior_credit": "AlphaProof supplied the zero-offset example recorded in the index and in Formal Conjectures. Adenwalla gives a pair of blocks whose positive offsets also violate the bound. An independent calculation verifies the pair with offsets three and thirteen and lengths seven and three."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$ and a positive integer $k$, let\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad S(n,k)=\\{p:p\\text{ is prime and }p\\mid P(n,k)\\}.\n$$\n\nSuppose that $S(n_1,k_1)=S(n_2,k_2)$. Does the second offset always satisfy the strict bound\n$$\nn_2>2(n_1+k_1)\\,?\n$$",
+          "title": "Erdős’s twice-the-endpoint bound for products with the same prime divisors",
+          "value": "A single pair with matching prime divisors and a second offset at or below twice the final term of the first block settles the universal bound negatively."
+        },
+        "zh": {
+          "statement": "对非负整数 $n$ 和正整数 $k$，令\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad S(n,k)=\\{p:p\\text{ 为素数，且 }p\\mid P(n,k)\\}.\n$$\n\n设 $S(n_1,k_1)=S(n_2,k_2)$。每一组这样的区间是否都满足以下严格下界？\n$$\nn_2>2(n_1+k_1).\n$$",
+          "title": "Erdős 关于素因子集相同的乘积的两倍端点下界",
+          "value": "找到一组素因子集相同且第二个起点参数不超过前段末项两倍的区间，即可否证这个逐例下界。"
+        }
+      }
+    }
+  }
 }
