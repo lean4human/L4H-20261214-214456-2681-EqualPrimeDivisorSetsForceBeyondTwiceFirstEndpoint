@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "60ecaad100611694fe033ea1b1650ce5495f1f988bfb4584d29c3459ff70d1af",
-      "source": {
-        "revision": "5e9c3d077e4975dd08cf1152b724bc3363d7e18e",
-        "path": "README.md",
-        "sha256": "0d35a20e90c80202cbf11291c3a316c8be2765fc908d2dd8779b2ce46c175643",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 29, paragraph following equation (10), sentence beginning “Perhaps if the two integers in”.",
-        "prior_credit": "AlphaProof supplied the zero-offset example recorded in the index and in Formal Conjectures. Adenwalla gives a pair of blocks whose positive offsets also violate the bound. An independent calculation verifies the pair with offsets three and thirteen and lengths seven and three."
-      },
       "reading": {
         "en": {
           "statement": "For a nonnegative integer $n$ and a positive integer $k$, let\n$$\nP(n,k)=\\prod_{j=1}^{k}(n+j),\\qquad S(n,k)=\\{p:p\\text{ is prime and }p\\mid P(n,k)\\}.\n$$\n\nSuppose that $S(n_1,k_1)=S(n_2,k_2)$. Does the second offset always satisfy the strict bound\n$$\nn_2>2(n_1+k_1)\\,?\n$$",
@@ -35,7 +23,43 @@
           "title": "Erdős 关于素因子集相同的乘积的两倍端点下界",
           "value": "找到一组素因子集相同且第二个起点参数不超过前段末项两倍的区间，即可否证这个逐例下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零偏移由假设排除。长度三及 n₂=n₁+k₁ 的相邻情形均可进入前提。n₂=2(n₁+k₁) 若满足前提也会违反严格下界。",
+        "correspondence": {
+          "conclusion": "第 29 页逐例问句采用严格关系 n₂>2(n₁+k₁)。目标第 8 行写成 2*(n₁+k₁)<n₂。全称否定需要且只需一组符合前提且 n₂≤2(n₁+k₁) 的见证。",
+          "correspondence": "封存稿第 5 至 21 行及第 39 至 51 行和 Target.lean 第 3 至 9 行逐项对应。交换不等式两边不改关系，长度的最小值条件等价于分别至少为三，闭区间乘积和素因子 Finset 保留式（10）的定义。",
+          "definitions": "式（10）把第 i 段写成从 nᵢ+1 到 nᵢ+kᵢ 的连续项之积。封存稿用 P 表示该积、S 表示完整素因子集合。Target.lean 第 4 至 5 行使用闭区间 Finset.Icc 1 k、prod 和 Nat.primeFactors。",
+          "hypotheses": "两偏移为正，min(k₁,k₂)≥3，两段按先后排列并满足 n₁+k₁≤n₂，素因子集相等。第 29 页式（10）及封存目标均允许任意两段长次序。正偏移取自前文的正整数语境。",
+          "reviewer": "site-review-edqWaMUZDR920wLqvl47y_u6BoMofgZc9NbP5mqMAAk",
+          "scope": "审查第 29 页单句的正偏移逐例猜想。式（10）的主有限性问题、紧随其后的同一素数间隔问题及 E931 的有限例外变体各有自己的量词与结论。",
+          "source_statement": "Paul Erdős，1976 年会议论文集，印刷第 29 页（PDF 第 5 页）式（10）后写道 ‘Perhaps if the two integers in (10) have the same prime factors then n₂ > 2(n₁ + k₁).’ 此处为照原页转写的变量与不等号。"
+        },
+        "dependencies": "阅读原刊第 29 页及第 28 页语境、封存稿和 Target.lean，核对同版管理详情。反例由 E931 讨论帖第 6886 楼给出首项并通过整数因式分解复算。引用 Formal Conjectures 固定提交作为比较材料。",
+        "domains": "n₁、k₁、n₂、k₂ 均为自然数，题目对偏移另加正性并限制段长。封存稿允许用 n=0 定义辅助函数 P 和 S，具体猜想仍受正偏移假设约束。",
+        "evidence": {
+          "audit_sha256": "7b85d8bd18a33462b3ffbf9b2ee9eafe59196162c18abe0a28192431f09f3b73",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c6a5e699a1c002eb0fc0073fd3de35ff851ad136d01457892585643c9b95bb48"
+        },
+        "nonvacuity": "取 (n₁,k₁,n₂,k₂)=(3,4,13,3)。前段 4 至 7 的积为 840=2³·3·5·7，后段 14 至 16 的积为 3360=2⁵·3·5·7。两偏移为正，段长均至少为三，且 7≤13≤14=2·7，因此这一个全条件见证就推出冻结命题的否定。",
+        "preparer": "site-publication-5e9c3d077e4975dd08cf1152b724bc3363d7e18e",
+        "reviewer": "site-review-edqWaMUZDR920wLqvl47y_u6BoMofgZc9NbP5mqMAAk",
+        "source_sha256": "0d35a20e90c80202cbf11291c3a316c8be2765fc908d2dd8779b2ce46c175643",
+        "target_digest": "60ecaad100611694fe033ea1b1650ce5495f1f988bfb4584d29c3459ff70d1af"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 29, paragraph following equation (10), sentence beginning “Perhaps if the two integers in”.",
+        "path": "README.md",
+        "prior_credit": "AlphaProof supplied the zero-offset example recorded in the index and in Formal Conjectures. Adenwalla gives a pair of blocks whose positive offsets also violate the bound. An independent calculation verifies the pair with offsets three and thirteen and lengths seven and three.",
+        "revision": "5e9c3d077e4975dd08cf1152b724bc3363d7e18e",
+        "sha256": "0d35a20e90c80202cbf11291c3a316c8be2765fc908d2dd8779b2ce46c175643"
+      },
+      "state": "ready",
+      "target_digest": "60ecaad100611694fe033ea1b1650ce5495f1f988bfb4584d29c3459ff70d1af"
     }
   }
 }
